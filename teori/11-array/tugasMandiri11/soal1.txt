@@ -1,0 +1,21 @@
+program TitikTengah
+kamus
+    type titik < x, y : real >
+    p1, p2, mid : titik
+
+function tengah(P1, P2 : titik) -> titik
+{ diterima nilai sumbu dari titik P1 dan P2, untuk mengembalikan
+  titik tengah dari P1 dan P2 }
+kamus
+    hasil : titik
+algoritma
+    hasil.x <- (P1.x + P2.x) / 2
+    hasil.y <- (P1.y + P2.y) / 2
+    return hasil
+endfunction
+
+algoritma
+    input(p1.x, p1.y, p2.x, p2.y)
+    mid <- tengah(p1, p2)
+    output(mid.x, " ", mid.y)
+endprogram

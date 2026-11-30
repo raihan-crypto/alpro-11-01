@@ -1,0 +1,67 @@
+program LarikZigzag
+kamus
+    constant MAX : integer = 128
+    type tabInt : array [0..127] of integer
+    arr : tabInt
+    n, i : integer
+
+procedure isiArray(in/out t : tabInt, in n : integer)
+{ I.S. terdefinisi bilangan n
+  F.S. array t terisi sejumlah n data bilangan bulat dari piranti masukan }
+kamus
+    i : integer
+algoritma
+    for i <- 0 to n - 1 do
+        input(t[i])
+    endfor
+endprocedure
+
+procedure balikArray(in/out t : tabInt, in n : integer)
+{ I.S. terdefinisi array t berisi n elemen
+  F.S. urutan elemen pada array t terbalik (reverse) }
+kamus
+    i, temp : integer
+algoritma
+    for i <- 0 to (n div 2) - 1 do
+        temp <- t[i]
+        t[i] <- t[n - 1 - i]
+        t[n - 1 - i] <- temp
+    endfor
+endprocedure
+
+function isZigzag(t : tabInt, n : integer) -> boolean
+{ Diberikan array t berukuran n, mengembalikan true jika t membentuk pola zigzag,
+  yaitu setiap elemen berselang-seling lebih besar dan lebih kecil dari tetangganya }
+kamus
+    i : integer
+    isPeak, isValley : boolean
+algoritma
+    if n <= 1 then
+        return true
+    endif
+    if n = 2 then
+        return t[0] != t[1]
+    endif
+    for i <- 1 to n - 2 do
+        isPeak <- (t[i] > t[i - 1]) and (t[i] > t[i + 1])
+        isValley <- (t[i] < t[i - 1]) and (t[i] < t[i + 1])
+        if not (isPeak or isValley) then
+            return false
+        endif
+    endfor
+    return true
+endfunction
+
+algoritma
+    input(n)
+    isiArray(arr, n)
+    if isZigzag(arr, n) then
+        output(true)
+    else
+        output(false)
+    endif
+    balikArray(arr, n)
+    for i <- 0 to n - 1 do
+        output(arr[i], " ")
+    endfor
+endprogram

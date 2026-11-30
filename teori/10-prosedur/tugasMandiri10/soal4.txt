@@ -1,0 +1,77 @@
+========================================================================
+SOAL 4: TRACING PROGRAM
+========================================================================
+
+Program yang diberikan:
+ 1 procedure procX(...)
+ 2 algoritma
+ 3    p <- p * 2
+ 4    q <- p + q
+ 5 endprogram
+ 6 
+ 7 program tracing3
+ 8 kamus
+ 9    m : integer
+10 algoritma
+11    m <- 5
+12    procX(m, m)
+13    output(m)
+14 endprogram
+
+========================================================================
+HASIL TRACING BARIS KE-13 (output(m)) UNTUK MASING-MASING PILIHAN:
+========================================================================
+
+a) in p, q : integer
+   - Mekanisme: Pass by value (parameter masukan).
+   - Penelusuran:
+     * p dan q menerima salinan nilai m = 5.
+     * Baris 3: p <- p * 2 ==> p <- 5 * 2 = 10.
+     * Baris 4: q <- p + q ==> q <- 10 + 5 = 15.
+     * Karena p dan q adalah variabel lokal dalam prosedur, perubahan nilai
+       keduanya TIDAK memengaruhi variabel m di program utama.
+   - Nilai yang ditampilkan pada baris ke-13: 5
+
+b) in p : integer, in/out q : integer
+   - Mekanisme: p adalah pass by value, q adalah pass by reference (merujuk ke m).
+   - Penelusuran:
+     * p menerima salinan nilai m = 5.
+     * q merujuk langsung ke alamat memori variabel m di program utama.
+     * Baris 3: p <- p * 2 ==> p <- 5 * 2 = 10 (m belum berubah).
+     * Baris 4: q <- p + q ==> q <- 10 + 5 = 15.
+       Karena q adalah parameter in/out yang merujuk ke m, maka nilai m
+       di program utama berubah menjadi 15.
+   - Nilai yang ditampilkan pada baris ke-13: 15
+
+c) in/out p : integer, in q : integer
+   - Mekanisme: p adalah pass by reference (merujuk ke m), q adalah pass by value.
+   - Penelusuran:
+     * p merujuk langsung ke alamat memori variabel m di program utama.
+     * q menerima salinan nilai awal m = 5.
+     * Baris 3: p <- p * 2 ==> p <- 5 * 2 = 10.
+       Karena p merujuk ke m, maka nilai m langsung berubah menjadi 10.
+     * Baris 4: q <- p + q ==> q <- 10 + 5 = 15.
+       Karena q adalah parameter in (lokal), perubahan pada q tidak
+       memengaruhi m.
+     * Nilai m di program utama tetap 10 dari hasil baris 3.
+   - Nilai yang ditampilkan pada baris ke-13: 10
+
+d) in/out p, q : integer
+   - Mekanisme: Keduanya pass by reference (merujuk ke variabel yang sama m / aliasing).
+   - Penelusuran:
+     * Kedua parameter formal p dan q menunjuk ke alamat memori variabel m yang sama.
+     * Nilai awal: m = 5 (p = 5, q = 5).
+     * Baris 3: p <- p * 2 ==> p <- 5 * 2 = 10.
+       Karena p merujuk ke m, maka m berubah menjadi 10.
+       Karena q juga merujuk ke m, maka q otomatis ikut bernilai 10.
+     * Baris 4: q <- p + q ==> q <- 10 + 10 = 20.
+       Karena q merujuk ke m, maka nilai m diperbarui menjadi 20.
+   - Nilai yang ditampilkan pada baris ke-13: 20
+
+========================================================================
+RINGKASAN OUTPUT BARIS KE-13:
+a) in p, q : integer                  => 5
+b) in p : integer, in/out q : integer  => 15
+c) in/out p : integer, in q : integer  => 10
+d) in/out p, q : integer               => 20
+========================================================================

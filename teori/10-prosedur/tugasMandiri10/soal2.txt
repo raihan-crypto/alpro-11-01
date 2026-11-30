@@ -1,0 +1,18 @@
+program KonversiBerat
+kamus
+    kg, gram, ons, pon : real
+
+procedure konversiBerat(in kg : real, in/out gram, ons, pon : real)
+{ I.S. terdefinisi bilangan riil yang menyatakan berat dalam satuan kilogram (kg)
+  F.S. variabel gram, ons, dan pon berisi hasil konversi kilogram dalam satuan gram, ons, dan pon }
+algoritma
+    gram <- kg * 1000
+    ons <- gram / 100
+    pon <- gram / 500
+endprocedure
+
+algoritma
+    input(kg)
+    konversiBerat(kg, gram, ons, pon)
+    output(gram, "g ", ons, " ons ", pon, " pon")
+endprogram

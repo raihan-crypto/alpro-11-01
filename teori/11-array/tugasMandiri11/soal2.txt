@@ -1,0 +1,30 @@
+program SoalLingkaran
+kamus
+    constant pi : real = 3.14
+    type geoCircle < area, circumference : real >
+    type circle < radius : real,
+                  color : string,
+                  property : geoCircle >
+    c : circle
+
+procedure isiData(in/out lingkaran : circle)
+{ I.S. data lingkaran telah siap pada piranti masukan (radius dan color)
+  F.S. radius dan color dari lingkaran telah terisi dari masukan }
+algoritma
+    input(lingkaran.radius, lingkaran.color)
+endprocedure
+
+procedure hitung(in/out lingkaran : circle)
+{ I.S. terdefinisi data lingkaran (radius dan color)
+  F.S. area dan circumference dari lingkaran berisi luas dan
+       keliling dari lingkaran }
+algoritma
+    lingkaran.property.area <- pi * lingkaran.radius * lingkaran.radius
+    lingkaran.property.circumference <- 2 * pi * lingkaran.radius
+endprocedure
+
+algoritma
+    isiData(c)
+    hitung(c)
+    output(c.property.area, " ", c.property.circumference)
+endprogram
