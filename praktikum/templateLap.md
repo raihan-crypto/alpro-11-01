@@ -1,5 +1,5 @@
 # <h1 align="center">Laporan Praktikum Modul [Nomor Modul] - [Judul Modul/Topik]</h1>
-<p align="center">[Nama Praktikan] - [NIM]</p>
+<p align="center">[Raihan Ahmad Rahmadhani] - [109092600025]</p>
 
 ## Dasar Teori
 
