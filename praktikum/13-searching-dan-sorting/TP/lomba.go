@@ -4,86 +4,54 @@ import "fmt"
 
 const NMAX = 100
 
-type peserta struct {
-	nama   string
-	nomor  int
-	skor   int
+type Peserta struct {
+	id, nama string
+	nilai    int
+	durasi   int
 }
 
-type arrPeserta [NMAX]peserta
+type TabPeserta [NMAX]Peserta
 
-// Procedure bacaData(in/out A : arrPeserta, out n : integer)
-func bacaData(A *arrPeserta, n *int) {
-	*n = 0
-	var nama string
-	var nomor, skor int
-
-	for {
-		fmt.Scan(&nama)
-		if nama == "SELESAI" {
-			break
+func selectionSortPeserta(T *TabPeserta, n int) {
+	for i := 0; i < n-1; i++ {
+		idx := i
+		for j := i + 1; j < n; j++ {
+			if T[j].nilai > T[idx].nilai ||
+				(T[j].nilai == T[idx].nilai && T[j].durasi < T[idx].durasi) {
+				idx = j
+			}
 		}
-		fmt.Scan(&nomor, &skor)
-		A[*n].nama = nama
-		A[*n].nomor = nomor
-		A[*n].skor = skor
-		*n++
+		T[i], T[idx] = T[idx], T[i]
 	}
 }
 
-// Procedure cetakData(in A : arrPeserta, in n : integer)
-func cetakData(A arrPeserta, n int) {
+func cariID(T TabPeserta, n int, id string) int {
 	for i := 0; i < n; i++ {
-		fmt.Printf("%s %d %d\n", A[i].nama, A[i].nomor, A[i].skor)
-	}
-}
-
-// Function cariByNomor(A : arrPeserta, n : integer, nomor : integer) -> integer
-// Return: indeks jika ditemukan, -1 jika tidak ditemukan
-func cariByNomor(A arrPeserta, n int, nomor int) int {
-	for i := 0; i < n; i++ {
-		if A[i].nomor == nomor {
+		if T[i].id == id {
 			return i
 		}
 	}
 	return -1
 }
 
-// Function cariMaxSkor(A : arrPeserta, n : integer) -> integer
-// Return: indeks peserta dengan skor tertinggi
-func cariMaxSkor(A arrPeserta, n int) int {
-	if n == 0 {
-		return -1
-	}
-	maxIdx := 0
-	for i := 1; i < n; i++ {
-		if A[i].skor > A[maxIdx].skor {
-			maxIdx = i
-		}
-	}
-	return maxIdx
-}
-
 func main() {
-	var pesertaList arrPeserta
+	var T TabPeserta
 	var n int
-
-	fmt.Println("Data awal peserta:")
-	bacaData(&pesertaList, &n)
-	cetakData(pesertaList, n)
-
-	// Cari peserta berdasarkan nomor
-	var cariNomor int
-	fmt.Scan(&cariNomor)
-
-	idx := cariByNomor(pesertaList, n, cariNomor)
-	if idx != -1 {
-		fmt.Printf("Peserta ditemukan: %s (nomor %d, skor %d)\n", pesertaList[idx].nama, pesertaList[idx].nomor, pesertaList[idx].skor)
-	} else {
-		fmt.Printf("Peserta dengan nomor %d tidak ditemukan\n", cariNomor)
+	var cari string
+	fmt.Scan(&n)
+	for i := 0; i < n; i++ {
+		fmt.Scan(&T[i].id, &T[i].nama, &T[i].nilai, &T[i].durasi)
 	}
-
-	// Cari peserta dengan skor tertinggi
-	idxMax := cariMaxSkor(pesertaList, n)
-	fmt.Printf("Peserta dengan skor tertinggi: %s (nomor %d, skor %d)\n", pesertaList[idxMax].nama, pesertaList[idxMax].nomor, pesertaList[idxMax].skor)
+	fmt.Scan(&cari)
+	selectionSortPeserta(&T, n)
+	fmt.Println("Data setelah diurutkan:")
+	for i := 0; i < n; i++ {
+		fmt.Println(T[i].id, T[i].nama, T[i].nilai, T[i].durasi)
+	}
+	idx := cariID(T, n, cari)
+	if idx == -1 {
+		fmt.Printf("Peserta dengan ID %s tidak ditemukan\n", cari)
+	} else {
+		fmt.Printf("Peserta %s (%s) berada di peringkat ke-%d\n", T[idx].id, T[idx].nama, idx+1)
+	}
 }

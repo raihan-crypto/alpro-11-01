@@ -2,31 +2,19 @@ package main
 
 import "fmt"
 
-// ALGORITMA PENCARIAN NILAI MINIMUM
-// Fungsi minimum mencari elemen terkecil dalam array
-// Parameter: T (array integer), n (jumlah elemen)
-// Return: nilai minimum dari array
-
 func minimum(T []int, n int) int {
-	// Langkah 1: Inisialisasi min dengan elemen pertama (T[0])
 	min := T[0]
 	
-	// Langkah 2: Loop dari elemen kedua (i=1) hingga elemen terakhir (i=n-1)
 	for i := 1; i < n; i++ {
-		// Langkah 3: Jika elemen saat ini (T[i]) lebih kecil dari min
 		if T[i] < min {
-			// Langkah 4: Update nilai min dengan elemen saat ini
 			min = T[i]
 		}
 	}
-	
-	// Langkah 5: Kembalikan nilai minimum
 	return min
 }
 
-// Fungsi alternatif: mencari INDEX elemen minimum (tidak hanya nilainya)
 func indexMinimum(T []int, n int) int {
-	minIdx := 0  // Index minimum dimulai dari 0
+	minIdx := 0  
 	
 	for i := 1; i < n; i++ {
 		if T[i] < T[minIdx] {

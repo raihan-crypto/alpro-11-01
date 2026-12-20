@@ -94,7 +94,6 @@ func main() {
 	var T TabWisudawan
 	var n int
 
-	// Input data
 	isiData(&T, &n)
 
 	if n < 1 || n > nMAX {
@@ -102,24 +101,20 @@ func main() {
 		return
 	}
 
-	// Mencari EPRT tertinggi
 	idxMaxEPRT := cariEPRTTertinggi(T, n)
 	fmt.Println("=== EPRT Tertinggi ===")
 	tampilkan(T, idxMaxEPRT)
 	fmt.Println()
 
-	// Mencari IPK terendah
 	idxMinIPK := cariIPKTerendah(T, n)
 	fmt.Println("=== IPK Terendah ===")
 	tampilkan(T, idxMinIPK)
 	fmt.Println()
 
-	// Menampilkan rata-rata IPK
 	rataIPK := cariRataIPK(T, n)
 	fmt.Printf("Rata-rata IPK: %.2f\n", rataIPK)
 	fmt.Println()
 
-	// Menghitung dan menampilkan jumlah wisudawan di atas rata-rata
 	countAtasRata := countIPKDiAtasRata(T, n)
 	fmt.Printf("Jumlah wisudawan dengan IPK di atas rata-rata: %d\n", countAtasRata)
 }
